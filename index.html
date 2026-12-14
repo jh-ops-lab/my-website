@@ -1,51 +1,450 @@
-<div align="center">
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>김종호 (jh-ops-lab) · 인프라·보안에서 클라우드로</title>
+<meta name="description" content="인프라·보안 기술지원에서 클라우드 엔지니어로 성장하는 김종호의 포트폴리오입니다. 리눅스·네트워크 실습, 홈랩 장애 분석, AWS 학습 기록과 팀 프로젝트를 정리합니다." />
+<meta name="author" content="김종호" />
+<meta property="og:title" content="김종호 (jh-ops-lab) · 인프라·보안에서 클라우드로" />
+<meta property="og:description" content="리눅스·네트워크 실습과 홈랩 트러블슈팅, AWS 학습 기록을 담은 포트폴리오." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://jh-ops-lab.github.io/my-website/" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230f172a'/%3E%3Ctext x='50' y='68' font-size='52' font-family='sans-serif' font-weight='700' fill='%2338bdf8' text-anchor='middle'%3EJH%3C/text%3E%3C/svg%3E" />
+<style>
+  :root {
+    --bg: #f6f8fb;
+    --surface: #ffffff;
+    --surface-alt: #eef2f9;
+    --text: #16202e;
+    --text-muted: #5b6b80;
+    --line: #e0e6ef;
+    --accent: #1d6ff2;
+    --accent-soft: #e8f0ff;
+    --accent-2: #0e9f8a;
+    --shadow: 0 1px 2px rgba(16, 32, 56, .04), 0 12px 32px rgba(16, 32, 56, .07);
+    --radius: 16px;
+    --max: 980px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0b1220;
+      --surface: #121b2d;
+      --surface-alt: #172138;
+      --text: #e8eefb;
+      --text-muted: #9aabc4;
+      --line: #22304a;
+      --accent: #63a6ff;
+      --accent-soft: #16253d;
+      --accent-2: #35d3b7;
+      --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 16px 40px rgba(0, 0, 0, .35);
+    }
+  }
 
-# 👋 안녕하세요, 김종호(jh-ops-lab)입니다.
-**인프라·보안 기술지원(Technical Support)에서 클라우드 엔지니어(AWS)로 성장하는 기록 공간입니다.**
+  * { box-sizing: border-box; }
 
-<br/>
+  html { scroll-behavior: smooth; }
 
-[![Notion Portfolio](https://img.shields.io/badge/Notion-포트폴리오_바로가기-000000?style=for-the-badge&logo=notion&logoColor=white)](여기에_노션_공유링크_붙여넣기)
-[![Infra Repo](https://img.shields.io/badge/GitHub-Infra_Security_Lab-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/jh-ops-lab/infra-security-portfolio)
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo",
+                 "Malgun Gothic", "Noto Sans KR", "Segoe UI", Roboto, sans-serif;
+    font-size: 16px;
+    line-height: 1.72;
+    -webkit-font-smoothing: antialiased;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+  }
 
-</div>
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; text-underline-offset: 3px; }
 
----
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
 
-### 🛠️ Tech Stack & Tools
+  /* ---------- hero ---------- */
+  .hero {
+    position: relative;
+    padding: 96px 0 72px;
+    background:
+      radial-gradient(900px 380px at 12% -10%, var(--accent-soft), transparent 70%),
+      radial-gradient(700px 320px at 92% 0%, rgba(14, 159, 138, .12), transparent 70%);
+    border-bottom: 1px solid var(--line);
+  }
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 0 18px;
+    padding: 6px 14px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--surface);
+    color: var(--text-muted);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: .01em;
+  }
+  .dot {
+    width: 7px; height: 7px; border-radius: 50%;
+    background: var(--accent-2);
+    box-shadow: 0 0 0 4px rgba(14, 159, 138, .14);
+  }
+  h1 {
+    margin: 0 0 10px;
+    font-size: clamp(2.1rem, 5.2vw, 3.15rem);
+    line-height: 1.22;
+    letter-spacing: -.02em;
+    font-weight: 800;
+  }
+  h1 .sub { color: var(--text-muted); font-weight: 600; font-size: .52em; display: block; margin-top: 12px; letter-spacing: 0; }
+  .lead {
+    max-width: 44em;
+    margin: 0 0 30px;
+    color: var(--text-muted);
+    font-size: 1.03rem;
+  }
+  .lead strong { color: var(--text); font-weight: 700; }
 
-<div align="left">
+  .actions { display: flex; flex-wrap: wrap; gap: 10px; }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 20px;
+    border-radius: 12px;
+    border: 1px solid transparent;
+    font-size: 14.5px;
+    font-weight: 650;
+    transition: transform .16s ease, box-shadow .16s ease, background .16s ease;
+  }
+  .btn:hover { text-decoration: none; transform: translateY(-1px); }
+  .btn-primary { background: var(--accent); color: #fff; box-shadow: 0 8px 20px rgba(29, 111, 242, .25); }
+  .btn-primary:hover { box-shadow: 0 10px 26px rgba(29, 111, 242, .32); }
+  .btn-ghost { background: var(--surface); color: var(--text); border-color: var(--line); box-shadow: var(--shadow); }
+  .btn svg { width: 17px; height: 17px; fill: currentColor; }
 
-**OS & Virtualization**  
-![Linux](https://img.shields.io/badge/Linux-FCC624?style=flat-square&logo=linux&logoColor=black)
-![Ubuntu](https://img.shields.io/badge/Ubuntu-E95420?style=flat-square&logo=ubuntu&logoColor=white)
-![VMware](https://img.shields.io/badge/VMware-607078?style=flat-square&logo=vmware&logoColor=white)
-![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white)
+  /* ---------- sections ---------- */
+  main { padding: 8px 0 72px; }
+  section { padding: 56px 0 8px; }
+  .sec-head { display: flex; align-items: baseline; gap: 12px; margin-bottom: 22px; }
+  h2 {
+    margin: 0;
+    font-size: 1.06rem;
+    font-weight: 750;
+    letter-spacing: .01em;
+  }
+  h2 .num { color: var(--accent); font-variant-numeric: tabular-nums; margin-right: 8px; font-weight: 800; }
+  .rule { flex: 1; height: 1px; background: var(--line); }
 
-**Network, Security & Monitoring**  
-![Wireshark](https://img.shields.io/badge/Wireshark-1679A7?style=flat-square&logo=wireshark&logoColor=white)
-![pfSense](https://img.shields.io/badge/pfSense-212121?style=flat-square&logo=pfsense&logoColor=white)
-![Zabbix](https://img.shields.io/badge/Zabbix-D40000?style=flat-square&logo=zabbix&logoColor=white)
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 26px 28px;
+  }
+  .card p { margin: 0 0 14px; color: var(--text-muted); }
+  .card p:last-child { margin-bottom: 0; }
+  .card strong { color: var(--text); }
 
-**Cloud & Background**  
-![AWS](https://img.shields.io/badge/AWS-232F3E?style=flat-square&logo=amazonaws&logoColor=white)
-![Java](https://img.shields.io/badge/Java-ED8B00?style=flat-square&logo=openjdk&logoColor=white)
-![Spring](https://img.shields.io/badge/Spring-6DB33F?style=flat-square&logo=spring&logoColor=white)
-![Git](https://img.shields.io/badge/Git-F05032?style=flat-square&logo=git&logoColor=white)
+  .facts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 1px;
+    margin-top: 18px;
+    background: var(--line);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  .fact { background: var(--surface); padding: 16px 18px; }
+  .fact dt { margin: 0 0 3px; color: var(--text-muted); font-size: 12.5px; font-weight: 600; letter-spacing: .02em; }
+  .fact dd { margin: 0; font-size: 15px; font-weight: 650; }
 
-</div>
+  /* ---------- stack ---------- */
+  .stack-group + .stack-group { margin-top: 22px; }
+  .stack-group h3 {
+    margin: 0 0 10px;
+    font-size: 12.5px;
+    font-weight: 700;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip {
+    padding: 7px 13px;
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    background: var(--surface-alt);
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--text);
+  }
+  .chip.learn { border-style: dashed; color: var(--text-muted); }
 
----
+  /* ---------- timeline ---------- */
+  .timeline { list-style: none; margin: 0; padding: 0; }
+  .timeline li {
+    position: relative;
+    padding: 0 0 22px 26px;
+    border-left: 2px solid var(--line);
+  }
+  .timeline li:last-child { padding-bottom: 0; border-left-color: transparent; }
+  .timeline li::before {
+    content: "";
+    position: absolute;
+    left: -6px; top: 6px;
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    background: var(--surface);
+    border: 2px solid var(--accent);
+  }
+  .timeline .when { display: block; color: var(--text-muted); font-size: 12.5px; font-weight: 650; letter-spacing: .02em; }
+  .timeline .what { font-weight: 700; }
+  .timeline .note { color: var(--text-muted); font-size: 14.5px; }
 
-### 🎯 Certification Roadmap (2026.12 ~ 2027.05)
-- [ ] **리눅스마스터 2급** (KAIT) — 2027년 1회차 준비 중
-- [ ] **네트워크관리사 2급** (ICQA) — 2027년 1회차 준비 예정
-- [ ] **AWS Certified Solutions Architect - Associate (SAA)** — 2027년 상반기 목표
+  /* ---------- projects ---------- */
+  .projects { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; }
+  .proj {
+    display: flex;
+    flex-direction: column;
+    padding: 24px 26px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    transition: transform .18s ease, box-shadow .18s ease;
+  }
+  .proj:hover { transform: translateY(-3px); box-shadow: 0 2px 4px rgba(16,32,56,.05), 0 18px 40px rgba(16,32,56,.12); }
+  .proj .tag {
+    align-self: flex-start;
+    margin-bottom: 12px;
+    padding: 4px 10px;
+    border-radius: 6px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-size: 11.5px;
+    font-weight: 750;
+    letter-spacing: .04em;
+  }
+  .proj h3 { margin: 0 0 8px; font-size: 1.12rem; font-weight: 750; }
+  .proj h3 a { color: var(--text); }
+  .proj p { margin: 0 0 16px; color: var(--text-muted); font-size: 14.6px; }
+  .proj .meta { margin-top: auto; color: var(--text-muted); font-size: 13px; line-height: 1.6; }
+  .proj .stackline { margin: 0 0 14px; color: var(--text); font-size: 13.5px; font-weight: 600; }
 
----
+  /* ---------- footer ---------- */
+  footer {
+    border-top: 1px solid var(--line);
+    background: var(--surface);
+    padding: 34px 0 46px;
+  }
+  .foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    color: var(--text-muted);
+    font-size: 13.5px;
+  }
+  .foot nav { display: flex; flex-wrap: wrap; gap: 18px; }
+  .foot a { color: var(--text-muted); font-weight: 600; }
+  .foot a:hover { color: var(--accent); }
 
-### 📊 GitHub Activity
-<div align="center">
-  <img src="https://github-readme-stats.vercel.app/api?username=jh-ops-lab&show_icons=true&theme=tokyonight" height="150"/>
-  <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=jh-ops-lab&layout=compact&theme=tokyonight" height="150"/>
-</div>
+  @media (max-width: 600px) {
+    .hero { padding: 68px 0 52px; }
+    .wrap { padding: 0 18px; }
+    .card, .proj { padding: 22px 20px; }
+    section { padding: 44px 0 4px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    * { transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow"><span class="dot"></span>리눅스마스터 2급 2701회 준비 중 · 2027.01 시험</p>
+    <h1>
+      김종호
+      <span class="sub">인프라·보안 기술지원 → 클라우드 엔지니어</span>
+    </h1>
+    <p class="lead">
+      리눅스와 네트워크를 <strong>가상머신 위에서 직접 부딪히며</strong> 익히고,
+      홈랩(HomeLab)을 세우고 부수면서 겪은 장애를 <strong>현상 → 원인 → 조치 → 재발 방지</strong> 순서로 기록합니다.
+      기술지원 현장에서 필요한 “증상을 읽고 원인을 좁히는 힘”을 쌓는 중입니다.
+    </p>
+    <div class="actions">
+      <a class="btn btn-primary" href="https://github.com/jh-ops-lab/infra-security-portfolio">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+        인프라·보안 포트폴리오
+      </a>
+      <a class="btn btn-ghost" href="https://github.com/jh-ops-lab/gaji_market">팀 프로젝트 · 가지마켓</a>
+      <a class="btn btn-ghost" href="https://github.com/jh-ops-lab">GitHub 프로필</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+
+    <!-- 소개 -->
+    <section id="about">
+      <div class="sec-head"><h2><span class="num">01</span>소개</h2><span class="rule"></span></div>
+      <div class="card">
+        <p>
+          Windows 호스트에 <strong>VMware Workstation Pro</strong>로 Ubuntu 가상머신을 올려 실습 환경을 만들고,
+          클린 설치 직후 스냅샷을 떠 두는 방식으로 실습합니다.
+          설정을 바꾸고 되돌리는 일이 잦기 때문에, <strong>언제든 초기 상태로 복구할 수 있는 환경</strong>을 먼저 만드는 편입니다.
+        </p>
+        <p>
+          실습 중 만난 오류는 그 자리에서 정리해 남깁니다.
+          <code>mkdir -p /test-a</code>의 권한 거부, <code>ifconfig: command not found</code>,
+          설치 ISO가 물려 있어 생긴 부팅 루프처럼 사소해 보이는 문제도
+          <strong>원인을 설명할 수 있을 때까지</strong> 파고든 뒤 보고서로 남깁니다.
+        </p>
+        <dl class="facts">
+          <div class="fact"><dt>실습 환경</dt><dd>VMware + Ubuntu 26.04</dd></div>
+          <div class="fact"><dt>주력 관심</dt><dd>리눅스 운영 · 장애 대응</dd></div>
+          <div class="fact"><dt>목표 직무</dt><dd>인프라·보안 기술지원</dd></div>
+          <div class="fact"><dt>다음 목표</dt><dd>AWS 클라우드 엔지니어</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- 기술 -->
+    <section id="stack">
+      <div class="sec-head"><h2><span class="num">02</span>기술 스택</h2><span class="rule"></span></div>
+      <div class="card">
+        <div class="stack-group">
+          <h3>OS · 가상화</h3>
+          <div class="chips">
+            <span class="chip">Linux</span>
+            <span class="chip">Ubuntu</span>
+            <span class="chip">VMware Workstation Pro</span>
+            <span class="chip">Shell / Bash</span>
+          </div>
+        </div>
+        <div class="stack-group">
+          <h3>네트워크 · 보안 · 모니터링</h3>
+          <div class="chips">
+            <span class="chip">TCP/IP</span>
+            <span class="chip">Wireshark</span>
+            <span class="chip">pfSense</span>
+            <span class="chip">Zabbix</span>
+            <span class="chip">firewalld / ufw</span>
+          </div>
+        </div>
+        <div class="stack-group">
+          <h3>클라우드 · 백엔드</h3>
+          <div class="chips">
+            <span class="chip">AWS (EC2)</span>
+            <span class="chip">Java</span>
+            <span class="chip">Spring Framework</span>
+            <span class="chip">Oracle</span>
+            <span class="chip">MyBatis</span>
+            <span class="chip">Git / GitHub</span>
+          </div>
+        </div>
+        <div class="stack-group">
+          <h3>학습 중</h3>
+          <div class="chips">
+            <span class="chip learn">Docker</span>
+            <span class="chip learn">AWS SAA</span>
+            <span class="chip learn">운영 자동화 스크립트</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 자격증 -->
+    <section id="certs">
+      <div class="sec-head"><h2><span class="num">03</span>자격증 로드맵</h2><span class="rule"></span></div>
+      <div class="card">
+        <ol class="timeline">
+          <li>
+            <span class="when">2026.12 ~ 2027.03</span>
+            <span class="what">리눅스마스터 2급 (2701회)</span>
+            <div class="note">1차 2027-01-30 · 2차 2027-03-13. 명령어·권한·파일 시스템·서비스 운영을 실습과 함께 정리.</div>
+          </li>
+          <li>
+            <span class="when">2027.02 ~ 2027.03</span>
+            <span class="what">네트워크관리사 2급 (2027년 1회차)</span>
+            <div class="note">프로토콜 구조와 장비 설정, 문제 해결 중심으로 학습.</div>
+          </li>
+          <li>
+            <span class="when">2027.04 ~ 2027.05</span>
+            <span class="what">AWS Certified Solutions Architect – Associate</span>
+            <div class="note">보안·가용성·비용을 함께 고려한 아키텍처 설계 역량 목표.</div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 프로젝트 -->
+    <section id="projects">
+      <div class="sec-head"><h2><span class="num">04</span>프로젝트</h2><span class="rule"></span></div>
+      <div class="projects">
+        <article class="proj">
+          <span class="tag">IN PROGRESS</span>
+          <h3><a href="https://github.com/jh-ops-lab/infra-security-portfolio">인프라·보안 포트폴리오</a></h3>
+          <p>리눅스·네트워크 기초 실습, 홈랩 설계, 장애 분석 보고서, AWS 실습을 한 저장소에 쌓아 가는 기록.</p>
+          <p class="stackline">Linux · Networking · HomeLab · AWS</p>
+          <div class="meta">
+            01 리눅스·네트워크 기초 · 02 홈랩 설계 · 03 트러블슈팅 보고서 · 04 AWS · 05 자동화
+          </div>
+        </article>
+
+        <article class="proj">
+          <span class="tag">TEAM · LEAD</span>
+          <h3><a href="https://github.com/jh-ops-lab/gaji_market">가지마켓 (gaji_market)</a></h3>
+          <p>4인 팀으로 만든 Spring 기반 중고거래 플랫폼. 팀장으로 참여해 실시간 채팅(WebSocket/STOMP) 파트를 구현했습니다.</p>
+          <p class="stackline">Spring 5.3 · Java 11 · Oracle · MyBatis · WebSocket/STOMP · 아임포트</p>
+          <div class="meta">
+            2023.08 ~ 2023.10 · 전체 686커밋 중 144커밋 · AWS EC2 배포(현재 서버 종료)
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 기록 -->
+    <section id="log">
+      <div class="sec-head"><h2><span class="num">05</span>기록하는 방식</h2><span class="rule"></span></div>
+      <div class="card">
+        <p>
+          모든 실습과 장애 대응은 하나의 틀로 남깁니다.
+          <strong>현상</strong>에서 에러 메시지와 화면을 그대로 적고, <strong>환경</strong>에서 OS·IP·포트·방화벽을 밝히고,
+          <strong>원인</strong>은 진단에 쓴 명령과 로그로 뒷받침하고, <strong>조치</strong>는 실제 실행한 명령을 그대로 옮깁니다.
+          마지막에 <strong>재발 방지</strong>와 <strong>배운 점</strong>을 한 줄씩 더합니다.
+        </p>
+        <p>
+          같은 문제를 두 번 겪지 않기 위한 기록이고, 나중에 같은 증상을 마주한 동료가 읽어도 바로 따라할 수 있는 형태를 목표로 합니다.
+          결과물은 <a href="https://github.com/jh-ops-lab/infra-security-portfolio/tree/main/03-Troubleshooting-Reports">03-Troubleshooting-Reports</a>에 모읍니다.
+        </p>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span>© 2026 김종호 · jh-ops-lab</span>
+    <nav>
+      <a href="https://github.com/jh-ops-lab">GitHub</a>
+      <a href="https://github.com/jh-ops-lab/infra-security-portfolio">Portfolio</a>
+      <a href="https://github.com/jh-ops-lab/gaji_market">Gaji Market</a>
+    </nav>
+  </div>
+</footer>
+
+</body>
+</html>
